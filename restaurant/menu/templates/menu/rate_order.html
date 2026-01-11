@@ -1,0 +1,16 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %}
+Оценить заказ
+{% endblock %}
+
+{% block content %}
+    <h1>Оценить заказ {{ order.id }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>{{ form }}</p>
+        <button name="submit">Сохранить</button>
+    </form>
+    <a href="{% url 'menu:order' order.id %}">Вернуться к заказу</a>
+{% endblock content %}
+

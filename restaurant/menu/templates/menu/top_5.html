@@ -1,0 +1,14 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %} {% endblock%}
+
+{% block content %}
+
+{% for i in dishes %}
+<h1>{{i.dish_name}}  </h1>
+<p>Описание: {{i.dish_description}}</p>
+<p>Цена: {{i.price}}</p><br>
+{% endfor %}
+
+{% endblock %}
+

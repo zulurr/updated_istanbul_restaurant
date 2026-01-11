@@ -1,0 +1,54 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %}
+Профиль пользователя
+{% endblock %}
+
+{% block content %}
+<h1>Профиль пользователя</h1>
+<p>Никнейм: {{ user.username }}</p>
+{% if user.first_name %}
+<p>Имя: {{ user.first_name }}</p>
+{% endif %}
+
+{% if user.last_name %}
+<p>Фамилия: {{ user.last_name }}</p>
+
+{% endif %}
+<p>Номер телефона: {{ user.phone_number }}</p>
+{% if user.email %}
+<p>Почта: {{ user.email }}</p>
+
+{% endif %}
+<p>Был(а) в сети: {{ user.last_login }}</p>
+<p>Дата регистрации: {{ user.date_joined }}</p>
+<p><a href="{% url 'user:profile_change' user.id %}">Изменить данные</a></p>
+<a href="{% url 'user:profile_change_password' user.id %}">Изменить пароль</a><br>
+<h1>Ваши заказы:</h1>
+{% for i in page_obj %}<br>
+Дата заказа: <a href="{% url 'menu:order' i.id %}">{{i.created_at_date}}</a> <!--данные из таблицы по колонке id-->
+Сумма заказа: {{i.sum_order}}<br>
+
+{% endfor %}
+
+
+
+   <div class="pagination">
+       <span class="step-links">
+           {% if page_obj.has_previous %}
+               <a href="?page=1&sort={{ sort_by }}">&laquo; Первая</a>
+               <a href="?page={{ page_obj.previous_page_number }}&sort={{ sort_by }}">Предыдущая</a>
+           {% endif %}
+
+           <span class="current">
+               Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }} |
+           </span>
+
+           {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&sort={{ sort_by }}">Следующая</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}&sort={{ sort_by }}">Последняя &raquo;</a>
+           {% endif %}
+       </span>
+   </div>
+{% endblock %}
+

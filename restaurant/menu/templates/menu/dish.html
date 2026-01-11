@@ -1,0 +1,20 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %} {{dish.dish_name}}{% endblock%}
+
+{% block content %}
+<h1>{{dish.dish_name}}</h1>
+<p>Описание: {{dish.dish_description}}</p>
+<p>Цена: {{dish.price}}</p>
+{% if user.is_authenticated %}
+<form method="post" >
+    {% csrf_token %}
+    <p>{{ form }}</p>
+    <button name="submit">Оценить</button>
+{% else %}
+    Чтобы оценить блюдо, войдите в аккаунт->
+    <a href="{% url 'user:login' %}">Вход</a>
+ {% endif %}
+</form>
+
+{% endblock %}

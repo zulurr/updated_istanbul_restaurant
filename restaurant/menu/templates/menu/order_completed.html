@@ -1,0 +1,18 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %} {% endblock%}
+
+{% block content %}
+<h1>Ваш заказ сформирован! </h1><br> <br>
+{% for item in sum_dishes %}
+Название блюда: {{item.menu_item.dish_name}}<br>
+Количество позиций в заказе: {{item.quantity}}<br>
+Сумма по позиции: {{item.total_sum}}<br>
+{% endfor%}
+<br>
+
+Дата заказа:{{order.created_at_date}}<br>
+Сумма всего заказа: {{order.sum_order}} <br>
+
+
+{% endblock %}

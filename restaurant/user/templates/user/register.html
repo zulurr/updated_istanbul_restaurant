@@ -1,0 +1,15 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %}
+
+{% endblock %}
+
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <input type='submit' class="btn btn-primary" value="Создать аккаунт">
+
+</form>
+{% endblock %}

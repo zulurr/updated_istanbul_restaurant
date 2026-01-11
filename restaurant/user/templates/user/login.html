@@ -1,0 +1,18 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %}
+Авторизация
+{% endblock %}
+
+{% block content %}
+{%if form.errors %}
+<h3>Неверный логин или пароль!</h3>
+{% endif %}
+
+<form method="post" action="{% url 'user:login' %}">
+    {% csrf_token %}
+    {{form.as_p}}
+    <input type='submit' class="btn btn-primary" value="Войти">
+
+</form>
+{% endblock content %}

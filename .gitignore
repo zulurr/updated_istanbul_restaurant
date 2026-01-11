@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+db.sqlite3
+venv/
+
+.idea/
+.vscode/
+
+**/migrations/__pycache__/

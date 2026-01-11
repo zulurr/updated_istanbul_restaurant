@@ -1,0 +1,11 @@
+{% extends 'menu/base.html' %}
+
+{% block title_name %}
+{{ category.name_category }}
+{% endblock%}
+
+{% block content %}
+{% for dish in dishes%}
+<h1><a href="{% url 'menu:dish' dish.id %}">{{dish.dish_name }}</a></h1>
+{% endfor %}
+{% endblock content %}
