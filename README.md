@@ -9,7 +9,7 @@ Updated_istanbul_restaurant is a website of a restaurant based on Python and Dja
 - The registration, log in and log out for clients.  
 
 
-- The cart to make an order, connected to the certain client.  
+- The cart, connected to the certain client, to make an order.  
 
 
 - The analitics for the amount of orders and the sum of orders.  
