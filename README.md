@@ -1,7 +1,7 @@
-What is it?  
+**What is it?**  
 Updated_istanbul_restaurant is a website of a restaurant based on Python and Django.  
 
-Information  
+**Information**   
 The menu of the restaurant with pictures, price and description is presented.  
 The registration, log in and log out for clients is created.  
 The cart to make an order, connected to the certain client, is realised.  
