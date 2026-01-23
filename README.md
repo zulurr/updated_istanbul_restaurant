@@ -3,7 +3,7 @@ Updated_istanbul_restaurant is a website of a restaurant based on Python and Dja
 
 # **Information**  
 ## **What will you find on this website?**   
-- The menu of the restaurant with pictures, price and description.    
+- The menu of the restaurant with pictures, prices and description.    
 
 
 - The registration, log in and log out for clients.  
